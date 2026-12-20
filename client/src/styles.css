@@ -280,37 +280,6 @@ legend {
 .sidebar-bottom {
   margin-top: auto;
 }
-.care-note {
-  background: #f5f6ed;
-  border: 1px solid #eceee1;
-  padding: 20px 17px;
-  border-radius: 13px;
-  margin: 40px 0 20px;
-}
-.care-icon {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: #e7edda;
-  color: #6d8058;
-  display: grid;
-  place-items: center;
-  margin-bottom: 14px;
-}
-.care-note h3 {
-  font-size: 15px;
-  line-height: 1.6;
-  letter-spacing: -0.3px;
-}
-.care-note p {
-  font-size: 13px;
-  line-height: 1.7;
-  color: #7e8677;
-  margin: 10px 0 15px;
-}
-.care-note .text-button {
-  font-size: 12px;
-}
 .help-link {
   padding-left: 8px;
   white-space: nowrap;
@@ -1283,9 +1252,6 @@ th:last-child {
     font-size: 28px;
     margin-left: 5px;
   }
-  .sidebar .care-note {
-    padding: 15px 12px;
-  }
   .profile {
     gap: 6px;
   }
@@ -1442,7 +1408,6 @@ th:last-child {
   .sidebar-bottom {
     margin: 0;
   }
-  .sidebar-bottom .care-note,
   .help-link,
   .profile > div,
   .profile > .avatar {

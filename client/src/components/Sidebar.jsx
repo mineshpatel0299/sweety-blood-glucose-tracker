@@ -1,12 +1,4 @@
-import {
-  ArrowUpRight,
-  ChartNoAxesCombined,
-  CircleHelp,
-  Clock3,
-  Droplet,
-  LayoutDashboard,
-  LogOut,
-} from 'lucide-react';
+import { ChartNoAxesCombined, CircleHelp, Clock3, LayoutDashboard, LogOut } from 'lucide-react';
 import { Brand } from './Auth';
 import { api } from '../lib/api';
 export function Sidebar({ user, tab, setTab, onHelp, onLogout, onError }) {
@@ -32,16 +24,6 @@ export function Sidebar({ user, tab, setTab, onHelp, onLogout, onError }) {
         ))}
       </nav>
       <div className="sidebar-bottom">
-        <div className="care-note">
-          <div className="care-icon">
-            <Droplet size={21} />
-          </div>
-          <h3>Your daily routine</h3>
-          <p>Four check-ins, at your own pace.</p>
-          <button onClick={onHelp} className="text-button">
-            A quick guide <ArrowUpRight size={15} />
-          </button>
-        </div>
         <button className="nav-link help-link" onClick={onHelp}>
           <CircleHelp size={19} />
           Help & information
