@@ -4,7 +4,11 @@ export default defineConfig({
   plugins: [react()],
   root: 'client',
   build: { outDir: '../dist', emptyOutDir: true },
-  server: { proxy: { '/api': 'http://127.0.0.1:4000' } },
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy: { '/api': 'http://127.0.0.1:4000' },
+  },
   test: {
     root: '.',
     include: ['server/test/**/*.test.js', 'client/src/**/*.test.jsx'],

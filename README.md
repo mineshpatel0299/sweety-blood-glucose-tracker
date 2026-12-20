@@ -20,6 +20,8 @@ npm run dev
 
 Open **http://localhost:5173**. Vite proxies `/api` to Express on port 4000; there is no separate frontend API URL to configure. Run the two processes separately with `npm run dev:server` and `npm run dev:client` if preferred.
 
+The frontend stays on port 5173 to match `APP_ORIGIN`. If that port is occupied, use the running app at the address above or stop the earlier development server before starting another. Vite will report the port conflict instead of moving to a port that the API rejects.
+
 **Demo:** `demo@sweety.app` / `SweetyDemo123!`. The seed creates the previous month and the current month through today, leaving two slots open today. It is repeatable and does not overwrite existing readings or reset existing passwords. Use demo credentials only in a local or demonstration environment.
 
 Without Docker, create a PostgreSQL user/database and update `DATABASE_URL` in `.env`:
