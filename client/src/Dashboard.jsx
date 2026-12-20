@@ -3,16 +3,7 @@ import { DailyCheckins } from './components/DailyCheckins';
 import { DailyStats } from './components/DailyStats';
 import { Sidebar } from './components/Sidebar';
 import { useEffect, useState } from 'react';
-import {
-  CalendarDays,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Droplet,
-  Plus,
-  ShieldCheck,
-  X,
-} from 'lucide-react';
+import { CalendarDays, Check, ChevronLeft, ChevronRight, Droplet, Plus, X } from 'lucide-react';
 import { todayInTimezone, SLOTS } from '../../shared/domain';
 import { api, send } from './lib/api';
 import { formatDate, formatRange } from './lib/format';
@@ -106,14 +97,9 @@ export default function Dashboard({ user, onLogout, timezone }) {
       <div className="main-wrap">
         <header className="topbar">
           <span>Blood glucose journal</span>
-          <div>
-            <ShieldCheck size={16} />
-            <span>Private & secure</span>
-            <span className="topbar-divider" />
-            <span className="topbar-date">
-              {formatDate(today, { day: 'numeric', month: 'long', year: 'numeric' })}
-            </span>
-          </div>
+          <span className="topbar-date">
+            {formatDate(today, { day: 'numeric', month: 'long', year: 'numeric' })}
+          </span>
         </header>
         <main id="main-content">
           <div className="page-heading">

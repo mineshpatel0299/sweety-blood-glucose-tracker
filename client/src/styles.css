@@ -338,17 +338,6 @@ legend {
   font-size: 12px;
   color: #92988d;
 }
-.topbar > div {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: #74816e;
-}
-.topbar-divider {
-  height: 15px;
-  border-left: 1px solid #dfe4da;
-  margin: 0 12px;
-}
 .topbar-date {
   color: #7d857a;
 }
@@ -1343,8 +1332,7 @@ th:last-child {
   .page-footer {
     font-size: 9px;
   }
-  .topbar-date,
-  .topbar-divider {
+  .topbar-date {
     display: none;
   }
   .stats-grid {
@@ -1434,12 +1422,6 @@ th:last-child {
     padding: 0 20px;
     font-size: 10px;
     background: #fff;
-  }
-  .topbar > div {
-    font-size: 10px;
-  }
-  .topbar > div svg {
-    width: 13px;
   }
   main#main-content {
     padding: 24px 18px 20px;
