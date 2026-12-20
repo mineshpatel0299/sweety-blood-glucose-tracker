@@ -11,7 +11,8 @@ try {
   await page.goto('http://localhost:5173');
   await page.getByRole('heading', { name: 'Welcome back.' }).waitFor();
   await page.screenshot({ path: 'screenshots/login-desktop.png', fullPage: true });
-  await page.getByRole('button', { name: 'Use demo credentials' }).click();
+  await page.getByLabel('Email address').fill('demo@sweety.app');
+  await page.getByLabel('Password', { exact: true }).fill('SweetyDemo123!');
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
   await page.getByRole('heading', { name: 'Your daily check-ins' }).waitFor();
   await page.getByRole('button', { name: 'Add After lunch reading', exact: true }).click();
