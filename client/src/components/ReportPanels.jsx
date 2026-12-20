@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { CalendarDays } from 'lucide-react';
+import { CalendarBlankIcon } from '@phosphor-icons/react/dist/csr/CalendarBlank';
 import { formatRange } from '../lib/format';
 const TrendChart = lazy(() =>
   import('./TrendChart').then((module) => ({ default: module.TrendChart })),
@@ -49,7 +49,7 @@ export function ReportPanels({ report: selectedReport, period, setPeriod }) {
       <section className="panel summary-panel">
         <div className="section-heading">
           <h2>{period === 'mtd' ? 'Month to date' : 'Previous month'}</h2>
-          <CalendarDays size={19} className="muted" />
+          <CalendarBlankIcon aria-hidden="true" size={19} className="muted" />
         </div>
         <p className="section-subtitle">{formatRange(selectedReport)}</p>
         {selectedReport?.count ? (

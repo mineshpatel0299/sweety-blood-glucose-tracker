@@ -3,7 +3,13 @@ import { DailyCheckins } from './components/DailyCheckins';
 import { DailyStats } from './components/DailyStats';
 import { Sidebar } from './components/Sidebar';
 import { useEffect, useState } from 'react';
-import { CalendarDays, Check, ChevronLeft, ChevronRight, Droplet, Plus, X } from 'lucide-react';
+import { CalendarBlankIcon } from '@phosphor-icons/react/dist/csr/CalendarBlank';
+import { CheckIcon } from '@phosphor-icons/react/dist/csr/Check';
+import { CaretLeftIcon } from '@phosphor-icons/react/dist/csr/CaretLeft';
+import { CaretRightIcon } from '@phosphor-icons/react/dist/csr/CaretRight';
+import { DropIcon } from '@phosphor-icons/react/dist/csr/Drop';
+import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus';
+import { XIcon } from '@phosphor-icons/react/dist/csr/X';
 import { todayInTimezone, SLOTS } from '../../shared/domain';
 import { api, send } from './lib/api';
 import { formatDate, formatRange } from './lib/format';
@@ -121,7 +127,7 @@ export default function Dashboard({ user, onLogout, timezone }) {
                 })
               }
             >
-              <Plus size={19} />
+              <PlusIcon aria-hidden="true" size={19} />
               Add reading
             </button>
           </div>
@@ -136,7 +142,7 @@ export default function Dashboard({ user, onLogout, timezone }) {
             </div>
             {tab !== 'History' && (
               <label className="date-control">
-                <CalendarDays size={17} />
+                <CalendarBlankIcon aria-hidden="true" size={17} />
                 <span className="sr-only">Selected report date</span>
                 <input
                   aria-label="Selected report date"
@@ -188,7 +194,7 @@ export default function Dashboard({ user, onLogout, timezone }) {
                           disabled={page === 1}
                           onClick={() => setPage(page - 1)}
                         >
-                          <ChevronLeft size={16} />
+                          <CaretLeftIcon aria-hidden="true" size={16} />
                           Previous
                         </button>
                         <button
@@ -197,7 +203,7 @@ export default function Dashboard({ user, onLogout, timezone }) {
                           onClick={() => setPage(page + 1)}
                         >
                           Next
-                          <ChevronRight size={16} />
+                          <CaretRightIcon aria-hidden="true" size={16} />
                         </button>
                       </div>
                     </div>
@@ -265,7 +271,7 @@ export default function Dashboard({ user, onLogout, timezone }) {
           )}
           <footer className="page-footer">
             <span>
-              <Droplet size={14} /> A little care, every day.
+              <DropIcon aria-hidden="true" size={14} /> A little care, every day.
             </span>
             <span>Sweety records your readings. Your care team guides your treatment.</span>
           </footer>
@@ -311,14 +317,14 @@ export default function Dashboard({ user, onLogout, timezone }) {
       )}
       {toast && (
         <div className="toast" role="status">
-          <Check size={18} />
+          <CheckIcon aria-hidden="true" size={18} />
           {toast}
           <button
             className="icon-button"
             onClick={() => setToast('')}
             aria-label="Dismiss notification"
           >
-            <X size={16} />
+            <XIcon aria-hidden="true" size={16} />
           </button>
         </div>
       )}

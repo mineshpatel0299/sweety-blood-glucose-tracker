@@ -1,4 +1,7 @@
-import { ChartNoAxesCombined, Clock3, LayoutDashboard, LogOut } from 'lucide-react';
+import { ChartLineUpIcon } from '@phosphor-icons/react/dist/csr/ChartLineUp';
+import { ClockCounterClockwiseIcon } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
+import { SquaresFourIcon } from '@phosphor-icons/react/dist/csr/SquaresFour';
+import { SignOutIcon } from '@phosphor-icons/react/dist/csr/SignOut';
 import { Brand } from './Auth';
 import { api } from '../lib/api';
 export function Sidebar({ user, tab, setTab, onLogout, onError }) {
@@ -7,9 +10,9 @@ export function Sidebar({ user, tab, setTab, onLogout, onError }) {
       <Brand />
       <nav aria-label="Main navigation">
         {[
-          { name: 'Overview', icon: LayoutDashboard },
-          { name: 'Reports', icon: ChartNoAxesCombined },
-          { name: 'History', icon: Clock3 },
+          { name: 'Overview', icon: SquaresFourIcon },
+          { name: 'Reports', icon: ChartLineUpIcon },
+          { name: 'History', icon: ClockCounterClockwiseIcon },
         ].map(({ name, icon: Icon }) => (
           <button
             key={name}
@@ -17,7 +20,7 @@ export function Sidebar({ user, tab, setTab, onLogout, onError }) {
             onClick={() => setTab(name)}
             aria-current={tab === name ? 'page' : undefined}
           >
-            <Icon size={20} />
+            <Icon aria-hidden="true" weight={tab === name ? 'fill' : 'regular'} size={20} />
             {name}
             {tab === name && <span className="nav-active-dot" />}
           </button>
@@ -42,7 +45,7 @@ export function Sidebar({ user, tab, setTab, onLogout, onError }) {
             }}
             aria-label="Log out"
           >
-            <LogOut size={18} />
+            <SignOutIcon aria-hidden="true" size={18} />
           </button>
         </div>
       </div>

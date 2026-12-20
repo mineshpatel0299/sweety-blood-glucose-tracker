@@ -1,4 +1,6 @@
-import { Check, Droplet, Plus } from 'lucide-react';
+import { CheckIcon } from '@phosphor-icons/react/dist/csr/Check';
+import { DropIcon } from '@phosphor-icons/react/dist/csr/Drop';
+import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus';
 import { SLOTS } from '../../../shared/domain';
 export function DailyCheckins({ daily, date, onEdit }) {
   const dailySlots = new Map((daily?.readings || []).map((reading) => [reading.slot, reading]));
@@ -27,15 +29,15 @@ export function DailyCheckins({ daily, date, onEdit }) {
             >
               <div className="checkin-card-top">
                 <span className={`slot-symbol slot-${index}`}>
-                  <Droplet size={18} />
+                  <DropIcon aria-hidden="true" weight="duotone" size={18} />
                 </span>
                 {reading ? (
                   <span className="recorded-label">
-                    <Check size={13} />
+                    <CheckIcon aria-hidden="true" size={13} />
                     Recorded
                   </span>
                 ) : (
-                  <Plus size={17} className="muted" />
+                  <PlusIcon aria-hidden="true" size={17} className="muted" />
                 )}
               </div>
               <h3>{slot.short}</h3>

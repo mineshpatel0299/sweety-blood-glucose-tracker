@@ -1,11 +1,15 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Droplet, Eye, EyeOff } from 'lucide-react';
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { CheckIcon } from '@phosphor-icons/react/dist/csr/Check';
+import { DropIcon } from '@phosphor-icons/react/dist/csr/Drop';
+import { EyeIcon } from '@phosphor-icons/react/dist/csr/Eye';
+import { EyeSlashIcon } from '@phosphor-icons/react/dist/csr/EyeSlash';
 import { api, send } from '../lib/api';
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="Sweety home">
       <span className="brand-icon">
-        <Droplet size={23} fill="currentColor" strokeWidth={1.5} />
+        <DropIcon aria-hidden="true" size={23} weight="fill" />
       </span>
       sweety<span className="brand-dot">.</span>
     </a>
@@ -41,7 +45,7 @@ export function Auth({ onLogin }) {
             <div className="orbit one" />
             <div className="orbit two" />
             <div className="orbit three" />
-            <Droplet size={100} fill="currentColor" strokeWidth={1} />
+            <DropIcon aria-hidden="true" size={100} weight="duotone" />
             <span className="orbit-number">A little care. Every day.</span>
           </div>
           <h1>
@@ -54,10 +58,10 @@ export function Auth({ onLogin }) {
           </p>
           <div className="auth-benefits">
             <span>
-              <Check size={16} /> Four simple daily slots
+              <CheckIcon aria-hidden="true" size={16} /> Four simple daily slots
             </span>
             <span>
-              <Check size={16} /> Your data stays private
+              <CheckIcon aria-hidden="true" size={16} /> Your data stays private
             </span>
           </div>
         </div>
@@ -121,7 +125,11 @@ export function Auth({ onLogin }) {
                   onClick={() => setVisible(!visible)}
                   aria-label={visible ? 'Hide password' : 'Show password'}
                 >
-                  {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {visible ? (
+                    <EyeSlashIcon aria-hidden="true" size={18} />
+                  ) : (
+                    <EyeIcon aria-hidden="true" size={18} />
+                  )}
                 </button>
               </div>
             </label>
@@ -132,7 +140,7 @@ export function Auth({ onLogin }) {
             )}
             <button className="button primary" disabled={busy}>
               {busy ? 'Please wait…' : register ? 'Create account' : 'Log in'}
-              <ArrowRight size={18} />
+              <ArrowRightIcon aria-hidden="true" size={18} />
             </button>
           </form>
           <p className="auth-switch">
@@ -160,7 +168,7 @@ export function Auth({ onLogin }) {
                 setValues({ name: '', email: 'demo@sweety.app', password: 'SweetyDemo123!' })
               }
             >
-              Use demo credentials <ArrowRight size={14} />
+              Use demo credentials <ArrowRightIcon aria-hidden="true" size={14} />
             </button>
           </div>
         </div>

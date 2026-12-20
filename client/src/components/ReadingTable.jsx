@@ -1,4 +1,5 @@
-import { Pencil, Trash2 } from 'lucide-react';
+import { PencilSimpleIcon } from '@phosphor-icons/react/dist/csr/PencilSimple';
+import { TrashIcon } from '@phosphor-icons/react/dist/csr/Trash';
 import { SLOTS } from '../../../shared/domain';
 import { formatDate } from '../lib/format';
 export function ReadingTable({ readings, onEdit, onDelete, showDate = false }) {
@@ -39,14 +40,14 @@ export function ReadingTable({ readings, onEdit, onDelete, showDate = false }) {
                   aria-label={`Edit ${reading.slot} reading on ${reading.date}`}
                   onClick={() => onEdit(reading)}
                 >
-                  <Pencil size={16} />
+                  <PencilSimpleIcon aria-hidden="true" size={16} />
                 </button>
                 <button
                   className="icon-button delete-button"
                   aria-label={`Delete ${reading.slot} reading on ${reading.date}`}
                   onClick={() => onDelete(reading)}
                 >
-                  <Trash2 size={16} />
+                  <TrashIcon aria-hidden="true" size={16} />
                 </button>
               </td>
             </tr>

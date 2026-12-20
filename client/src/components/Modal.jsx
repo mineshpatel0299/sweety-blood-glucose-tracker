@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import { XIcon } from '@phosphor-icons/react/dist/csr/X';
 export function Modal({ title, children, onClose }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -21,7 +21,7 @@ export function Modal({ title, children, onClose }) {
         <div className="section-heading">
           <h2 id="dialog-title">{title}</h2>
           <button className="icon-button" onClick={onClose} aria-label="Close dialog">
-            <X size={20} />
+            <XIcon aria-hidden="true" size={20} />
           </button>
         </div>
         {children}
