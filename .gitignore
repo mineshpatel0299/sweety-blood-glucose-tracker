@@ -12,3 +12,6 @@ playwright-report/
 # Personal preparation and local repository backups
 /docs/
 /.local-backups/
+
+# Vercel project link and downloaded environment files
+.vercel/

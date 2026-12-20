@@ -1,0 +1,13 @@
+.git/
+.env
+.env.*
+.local-backups/
+docs/
+screenshots/
+coverage/
+test-results/
+playwright-report/
+*.log
+node_modules/
+dist/
+.vercel/

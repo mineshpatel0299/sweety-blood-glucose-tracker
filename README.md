@@ -56,6 +56,23 @@ npm run test:integration
 
 For production, build the client, set `NODE_ENV=production`, set `APP_ORIGIN` to your HTTPS origin, and run `npm start`. Express serves `dist/` and the API from the same origin. Secure cookies require HTTPS. Set `TRUST_PROXY=true` only behind one trusted reverse proxy. Provision PostgreSQL separately and run the migration before starting. The included schema initializer is suitable for this first release; future schema changes should use versioned migrations.
 
+## Deploy on Vercel
+
+The repository includes `vercel.json` and a serverless Express entry at `api/index.js`. Vercel serves the React build from `dist/` and sends `/api/*` to the API function. Use the repository root as the Vercel project root.
+
+Set `DATABASE_URL` as a sensitive **Production** environment variable using your pooled PostgreSQL URL with TLS. Set `APP_TIMEZONE=Asia/Kolkata`. Do not upload `.env`, test database settings, or credentials under a `VITE_` name. Initialize the database once with `npm run db:migrate`; seed only if you want the demo account.
+
+`APP_ORIGIN` is optional on Vercel: the API trusts the project's production, branch and deployment domains supplied by Vercel. Set it to your HTTPS origin if you add a custom domain. Other Vercel projects and local origins are not automatically trusted. The API uses Secure cookies in this environment.
+
+```sh
+vercel link
+vercel env add DATABASE_URL production --sensitive
+vercel env add APP_TIMEZONE production
+vercel --prod
+```
+
+The API reuses a small PostgreSQL pool with Vercel's connection lifecycle helper. Authentication rate limiting is per function instance; a larger public deployment should use a shared rate-limit store.
+
 ## Features
 
 - Register, log in, reload an existing session, and log out.
