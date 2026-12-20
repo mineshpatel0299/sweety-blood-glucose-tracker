@@ -8,9 +8,6 @@ import { api, send } from '../lib/api';
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="Sweety home">
-      <span className="brand-icon">
-        <DropIcon aria-hidden="true" size={23} weight="fill" />
-      </span>
       sweety<span className="brand-dot">.</span>
     </a>
   );

@@ -214,15 +214,6 @@ legend {
   color: #8ba07c;
   margin-left: -9px;
 }
-.brand-icon {
-  background: var(--green);
-  color: #eff4dc;
-  width: 37px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px 13px 16px 16px;
-}
 .app-shell {
   display: flex;
   min-height: 100vh;
@@ -1349,14 +1340,6 @@ th:last-child {
   .sidebar > .brand {
     font-size: 26px;
     margin: 0;
-  }
-  .brand-icon {
-    width: 30px;
-    height: 34px;
-    border-radius: 10px;
-  }
-  .brand-icon svg {
-    width: 19px;
   }
   .sidebar nav {
     flex-direction: row;
