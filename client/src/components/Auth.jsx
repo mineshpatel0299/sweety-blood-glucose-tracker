@@ -33,32 +33,12 @@ export function Auth({ onLogin }) {
   }
   return (
     <div className="auth-page">
-      <section className="auth-story">
-        <Brand />
-        <div className="auth-story-content">
-          <h1>
-            Your glucose.
-            <br />A clearer picture.
-          </h1>
-          <p>A personal journal for your daily readings.</p>
-          <div className="auth-visual" aria-hidden="true">
-            <svg viewBox="0 0 480 180" fill="none">
-              <path className="auth-chart-grid" d="M0 35H480M0 90H480M0 145H480" />
-              <path
-                className="auth-chart-line"
-                d="M0 116C35 116 35 60 80 60S130 130 175 110S225 36 270 54S330 120 370 88S435 47 480 65"
-              />
-              <circle cx="270" cy="54" r="6" />
-            </svg>
-          </div>
-        </div>
-      </section>
       <main className="auth-panel" id="main-content">
         <div className="auth-form-wrap">
-          <div className="mobile-brand">
+          <div className="auth-brand">
             <Brand />
           </div>
-          <h2>{register ? 'Create your account.' : 'Welcome back.'}</h2>
+          <h1>{register ? 'Create your account.' : 'Welcome back.'}</h1>
           <p className="auth-description">
             {register ? 'Start your daily glucose record.' : 'Log in to your glucose journal.'}
           </p>

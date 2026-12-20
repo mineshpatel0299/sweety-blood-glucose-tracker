@@ -123,7 +123,7 @@ Slots: `fasting`, `after_breakfast`, `after_lunch`, `after_dinner`. Glucose is a
 - Report queries load at most two calendar months (at most 248 readings per user), then apply pure range/statistics helpers. This is simple and bounded for the assignment. Larger analytical workloads should aggregate in SQL.
 - Sessions last seven days. Tokens are cryptographically random; only their SHA-256 digests are stored. Logout revokes the current token immediately. Strict SameSite cookies and mutation Origin checks protect the same-origin UI. There is no cross-origin credential sharing.
 - The chart shows daily averages for days with readings; absent days are not recorded as zero. Colors distinguish time slots, not medical risk classifications.
-- Fonts load from Google Fonts with system fallbacks. The interface works without external fonts. The illustration and layout are original CSS/SVG work; no reference design was traced.
+- Fonts load from Google Fonts with system fallbacks. The interface works without external fonts. The login background is generated imagery stored locally with the app; the interface uses custom layouts.
 - With more time: password recovery, email verification, account/session management, per-user timezones, optimistic concurrency for competing edits, versioned migrations, database backup/restore procedures, and a full end-to-end regression suite. Redis and background jobs would add operational cost without improving these small bounded queries.
 - The health endpoint is liveness only; deployment readiness should additionally check PostgreSQL. This is an assignment implementation, with no clinical decision logic.
 
