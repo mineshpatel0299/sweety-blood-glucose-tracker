@@ -2,6 +2,8 @@
 
 A personal blood glucose journal built with React, Express and PostgreSQL. Record four daily check-ins, review your history, and compare daily, month-to-date and previous-month reports.
 
+[Open the live app](https://sweety-blood-glucose-tracker-rust.vercel.app)
+
 ![Sweety dashboard](screenshots/dashboard-desktop.png)
 
 ## Run locally
