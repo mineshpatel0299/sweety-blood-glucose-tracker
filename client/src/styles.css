@@ -280,11 +280,6 @@ legend {
 .sidebar-bottom {
   margin-top: auto;
 }
-.help-link {
-  padding-left: 8px;
-  white-space: nowrap;
-  font-size: 13px;
-}
 .profile {
   border-top: 1px solid var(--border);
   display: flex;
@@ -946,14 +941,6 @@ th:last-child {
   margin-top: 20px;
   color: #7f8875;
 }
-.help-content {
-  display: grid;
-  gap: 18px;
-  margin-top: 20px;
-  color: #78866c;
-  font-size: 14px;
-  line-height: 1.8;
-}
 .toast {
   display: flex;
   align-items: center;
@@ -1258,11 +1245,6 @@ th:last-child {
     padding: 12px;
     gap: 10px;
   }
-  .help-link {
-    font-size: 11px;
-    padding-left: 5px;
-    gap: 7px;
-  }
   .report-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1396,7 +1378,6 @@ th:last-child {
   .sidebar-bottom {
     margin: 0;
   }
-  .help-link,
   .profile > div,
   .profile > .avatar {
     display: none;
@@ -1635,9 +1616,6 @@ th:last-child {
   .report-comparison th,
   .report-comparison td {
     padding-right: 16px;
-  }
-  .help-content {
-    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

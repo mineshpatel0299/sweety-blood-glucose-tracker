@@ -1,7 +1,7 @@
-import { ChartNoAxesCombined, CircleHelp, Clock3, LayoutDashboard, LogOut } from 'lucide-react';
+import { ChartNoAxesCombined, Clock3, LayoutDashboard, LogOut } from 'lucide-react';
 import { Brand } from './Auth';
 import { api } from '../lib/api';
-export function Sidebar({ user, tab, setTab, onHelp, onLogout, onError }) {
+export function Sidebar({ user, tab, setTab, onLogout, onError }) {
   return (
     <aside className="sidebar">
       <Brand />
@@ -24,10 +24,6 @@ export function Sidebar({ user, tab, setTab, onHelp, onLogout, onError }) {
         ))}
       </nav>
       <div className="sidebar-bottom">
-        <button className="nav-link help-link" onClick={onHelp}>
-          <CircleHelp size={19} />
-          Help & information
-        </button>
         <div className="profile">
           <span className="avatar">{user.name.slice(0, 1).toUpperCase()}</span>
           <div>

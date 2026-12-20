@@ -23,7 +23,6 @@ export default function Dashboard({ user, onLogout, timezone }) {
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
   const [deletingBusy, setDeletingBusy] = useState(false);
-  const [help, setHelp] = useState(false);
   const [toast, setToast] = useState('');
   const [refresh, setRefresh] = useState(0);
   const notify = (message) => {
@@ -86,14 +85,7 @@ export default function Dashboard({ user, onLogout, timezone }) {
   const dailySlots = new Map((daily?.readings || []).map((reading) => [reading.slot, reading]));
   return (
     <div className="app-shell">
-      <Sidebar
-        user={user}
-        tab={tab}
-        setTab={setTab}
-        onHelp={() => setHelp(true)}
-        onLogout={onLogout}
-        onError={setError}
-      />
+      <Sidebar user={user} tab={tab} setTab={setTab} onLogout={onLogout} onError={setError} />
       <div className="main-wrap">
         <header className="topbar">
           <span>Blood glucose journal</span>
@@ -314,28 +306,6 @@ export default function Dashboard({ user, onLogout, timezone }) {
             <button className="button danger" onClick={remove} disabled={deletingBusy}>
               {deletingBusy ? 'Deleting…' : 'Delete reading'}
             </button>
-          </div>
-        </Modal>
-      )}
-      {help && (
-        <Modal title="A simple daily rhythm." onClose={() => setHelp(false)}>
-          <div className="help-content">
-            <p>
-              Record up to four readings each day: morning (fasting), after breakfast, after lunch,
-              and after dinner. Use the date picker to record or review an earlier day.
-            </p>
-            <p>
-              Click a daily check-in to add or edit a reading. The history keeps all your readings,
-              with an option to edit or delete each one.
-            </p>
-            <p>
-              Reports show the selected day, the month up to that day, and the entire previous
-              month. Dates follow the {timezone} timezone.
-            </p>
-            <p>
-              Sweety is a personal log. Follow your care team’s advice about when to measure and
-              what your readings mean.
-            </p>
           </div>
         </Modal>
       )}
